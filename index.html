@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nombre de tu Emprendimiento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo-container">
+            <img src="madera (0).jpg" alt="Logo de la empresa" class="logo">
+        </div>
+        <h1 class="titulo">Cortala como quieras</h1>
+        <div class="cart-icon" onclick="toggleCart()">
+            🛒 <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <main class="productos-container">
+        <div class="producto-card" data-id="1" data-nombre="Remera de Algodón" data-precio="1500">
+            <img src="madera (3).jpg" alt="Imagen del Producto 1" class="producto-img">
+            <h2 class="producto-precio">$1500</h2>
+            <p class="producto-descripcion">Una breve y concisa descripción del Producto 1, que resalte sus características principales.</p>
+            <button class="agregar-carrito-btn">Agregar al carrito</button>
+        </div>
+
+        <div class="producto-card" data-id="2" data-nombre="Pantalón de Lona" data-precio="2500">
+            <img src="madera (1).jpg" alt="Imagen del Producto 2" class="producto-img">
+            <h2 class="producto-precio">$25.000</h2>
+            <p class="producto-descripcion">TETOOOO.</p>
+            <button class="agregar-carrito-btn">Agregar al carrito</button>
+        </div>
+        
+        <div class="producto-card" data-id="3" data-nombre="Campera de Jean" data-precio="3500">
+            <img src="madera (2).jpg" alt="Imagen del Producto 3" class="producto-img">
+            <h2 class="producto-precio">$3500</h2>
+            <p class="producto-descripcion">Una breve y concisa descripción del Producto 3, que resalte sus características principales.</p>
+            <button class="agregar-carrito-btn">Agregar al carrito</button>
+        </div>
+
+        <div class="producto-card" data-id="4" data-nombre="Producto de Madera 4" data-precio="3500">
+            <img src="madera (4).jpg" alt="Imagen del Producto 4" class="producto-img">
+            <h2 class="producto-precio">$3500</h2>
+            <p class="producto-descripcion">Una breve y concisa descripción del Producto 4, que resalte sus características principales.</p>
+            <button class="agregar-carrito-btn">Agregar al carrito</button>
+        </div>
+
+        <div class="producto-card" data-id="5" data-nombre="Producto de Madera 5" data-precio="3500">
+            <img src="madera (5).jpg" alt="Imagen del Producto 5" class="producto-img">
+            <h2 class="producto-precio">$3500</h2>
+            <p class="producto-descripcion">Una breve y concisa descripción del Producto 5, que resalte sus características principales.</p>
+            <button class="agregar-carrito-btn">Agregar al carrito</button>
+        </div>
+
+        <div class="producto-card" data-id="6" data-nombre="Producto de Madera 6" data-precio="3500">
+            <img src="madera (7).jpg" alt="Imagen del Producto 6" class="producto-img">
+            <h2 class="producto-precio">$3500</h2>
+            <p class="producto-descripcion">Una breve y concisa descripción del Producto 6, que resalte sus características principales.</p>
+            <button class="agregar-carrito-btn">Agregar al carrito</button>
+        </div>
+
+        <div class="producto-card" data-id="7" data-nombre="Producto de Madera 7" data-precio="3500">
+            <img src="madera (2).jpg" alt="Imagen del Producto 7" class="producto-img">
+            <h2 class="producto-precio">$3500</h2>
+            <p class="producto-descripcion">Una breve y concisa descripción del Producto 7, que resalte sus características principales.</p>
+            <button class="agregar-carrito-btn">Agregar al carrito</button>
+        </div>
+    </main>
+
+    <div id="cart" class="cart">
+        <div class="cart-header">
+            <h3>Mi Carrito</h3>
+            <button class="close-cart-btn" onclick="toggleCart()">X</button>
+        </div>
+        <div id="cart-items">
+        </div>
+        <div class="cart-total">
+            Total: <span id="total-price">$0</span>
+        </div>
+        <button id="checkout-btn" class="checkout-btn">Finalizar Compra</button>
+    </div>
+
+    <script>
+        const cart = [];
+        const cartItemsEl = document.getElementById('cart-items');
+        const cartCountEl = document.getElementById('cart-count');
+        const totalPriceEl = document.getElementById('total-price');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const cartEl = document.getElementById('cart');
+
+        // *** CAMBIA ESTE NÚMERO POR EL NÚMERO DE WHATSAPP DEL VENDEDOR (con el código de país y sin símbolos) ***
+        const whatsappNumber = '5491130189153';
+
+        function updateCart() {
+            cartItemsEl.innerHTML = '';
+            let total = 0;
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = '<p>El carrito está vacío.</p>';
+                checkoutBtn.style.display = 'none';
+            } else {
+                cart.forEach(item => {
+                    const itemEl = document.createElement('div');
+                    itemEl.classList.add('cart-item');
+                    itemEl.innerHTML = `
+                        <span>${item.nombre}</span>
+                        <span>$${item.precio}</span>
+                    `;
+                    cartItemsEl.appendChild(itemEl);
+                    total += item.precio;
+                });
+                checkoutBtn.style.display = 'block';
+            }
+            totalPriceEl.textContent = `$${total}`;
+            cartCountEl.textContent = cart.length;
+        }
+
+        function toggleCart() {
+            cartEl.classList.toggle('open');
+        }
+
+        document.querySelectorAll('.agregar-carrito-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const card = e.target.closest('.producto-card');
+                const product = {
+                    id: card.dataset.id,
+                    nombre: card.dataset.nombre,
+                    precio: parseInt(card.dataset.precio)
+                };
+                cart.push(product);
+                updateCart();
+                toggleCart();
+            });
+        });
+
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length > 0) {
+                let message = '¡Hola! Me gustaría hacer un pedido.\n\n';
+                
+                message += 'Nombre del cliente:\n';
+                message += 'Número de teléfono:\n\n';
+                
+                message += 'Detalle del pedido:\n';
+                let total = 0;
+                
+                cart.forEach((item, index) => {
+                    message += `* ${item.nombre} - $${item.precio}\n`;
+                    total += item.precio;
+                });
+                
+                message += `\nTotal: $${total}\n`;
+                message += '\n¡Gracias!';
+
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappURL = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodedMessage}`;
+
+                window.open(whatsappURL, '_blank');
+            }
+        });
+
+        // Inicializar el carrito
+        updateCart();
+    </script>
+</body>
+</html>
