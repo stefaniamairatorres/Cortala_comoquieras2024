@@ -1,19 +1,14 @@
 body {
     font-family: sans-serif;
     margin: 0;
-    /* Puedes cambiar el color de fondo aquí. Por ejemplo, un gris claro: */
     background-color: #e9e9e9; 
 }
 .header {
-    /* Aquí agregas la imagen de fondo */
     background-image: url(''); 
-    background-size: cover; /* Esto hará que la imagen cubra todo el espacio del header */
-    background-position: center; /* Esto centrará la imagen */
-    background-repeat: no-repeat; /* Esto evita que la imagen se repita */
-
-    /* El color de fondo blanco se mantiene como respaldo si la imagen no carga */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     background-color: #fff; 
-
     padding: 20px;
     text-align: center;
     border-bottom: 2px solid #ddd;
@@ -28,7 +23,6 @@ body {
 }
 
 .logo {
-    /* Aquí cambias el tamaño del logo */
     max-width: 200px; 
     height: auto;
 }
@@ -37,7 +31,6 @@ body {
     flex-grow: 2;
     text-align: center;
     color: #333;
-    /* Aquí cambias el tamaño del título */
     font-size: 2.5em; 
     margin: 0;
 }
@@ -167,8 +160,24 @@ body {
 .cart-item {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     padding: 10px 0;
     border-bottom: 1px dashed #eee;
+}
+
+.quitar-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    font-size: 0.8em;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.quitar-btn:hover {
+    background-color: #c82333;
 }
 
 #cart-items {
@@ -197,4 +206,60 @@ body {
 
 .checkout-btn:hover {
     background-color: #218838;
+}
+
+
+/* --- Estilos del Carrusel (NUEVOS) --- */
+.carrusel-container {
+    position: relative;
+    width: 100%;
+    max-width: 300px; /* Asegura un tamaño consistente */
+    overflow: hidden;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Añade un poco de profundidad */
+}
+
+.carrusel-imagenes {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: 100%;
+    height: 250px; /* Tamaño fijo para la altura del carrusel */
+}
+
+.carrusel-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Asegura que la imagen cubra todo el espacio sin distorsionarse */
+    flex-shrink: 0;
+    display: block;
+}
+
+.carrusel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 1.5em;
+    border-radius: 50%;
+    line-height: 1;
+    z-index: 10;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.carrusel-btn:hover {
+    opacity: 1;
+}
+
+.carrusel-btn.prev {
+    left: 10px;
+}
+
+.carrusel-btn.next {
+    right: 10px;
 }
