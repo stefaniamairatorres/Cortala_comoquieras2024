@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CORTALA COMO QUIERAS - Todos los Productos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="LOGO.jpg" alt="Logo de la empresa" class="logo">
+            </a>
+        </div>
+        <h1 class="titulo">NUESTROS PRODUCTOS</h1>
+        <div class="cart-icon" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <div style="padding: 20px; background-color: #f0f0f0;">
+        <a href="index.html" style="text-decoration: none; color: #007bff; font-weight: bold;">
+            &larr; Volver a la Página Principal
+        </a>
+    </div>
+
+    <main class="productos-container">
+        <!-- PRODUCTO 1: Cuchillo acero inoxidable -->
+        <div class="producto-card" data-id="1" data-nombre="Cuchillo acero inoxidable" data-precio="0">
+            <div class="carrusel-container">
+                <div class="carrusel-imagenes">
+                   <!-- CORRECCIÓN: Nombres de archivo estandarizados sin espacios extraños -->
+                   <img src="ACERO INOXIDABLE HOJA 14CM (1).jpg" alt="CERO INOXIDABLE HOJA 14CM" class="carrusel-img">
+                   <img src="ACERO INOXIDABLE HOJA 14CM (2).jpg" alt="CERO INOXIDABLE HOJA 14CM" class="carrusel-img">
+                   <img src="ACERO INOXIDABLE HOJA 14CM (14).jpg" alt="CERO INOXIDABLE HOJA 14CM" class="carrusel-img">
+                   <img src="LOGO.jpg" alt="LOGO.jpg" class="carrusel-img">
+                </div>
+                <button class="carrusel-btn prev">&#10094;</button>
+                <button class="carrusel-btn next">&#10095;</button>
+            </div>
+            <h2 class="producto-precio">$0</h2>
+            <p class="producto-descripcion">Cuchillo hoja 14cm acero inoxidable, vaina de cuero.</p>
+            <button class="agregar-carrito-btn">Agregar al carrito</button>
+        </div>
+
+        <!-- PRODUCTO 2: Mortero -->
+        <div class="producto-card" data-id="2" data-nombre="Mortero" data-precio="6800">
+            <div class="carrusel-container">
+                <div class="carrusel-imagenes">
+                     <!-- CORRECCIÓN: Nombres de archivo estandarizados sin espacios extraños -->
+                    <img src="Mortero (2).jpg" alt="Mortero" class="carrusel-img">
+                    <img src="Mortero (1).jpg" alt="Mortero" class="carrusel-img">
+                    <img src="Mortero (3).jpg" alt="Mortero" class="carrusel-img">
+                    <img src="LOGO.jpg" alt="LOGO.jpg" class="carrusel-img">
+                </div>
+                <button class="carrusel-btn prev">&#10094;</button>
+                <button class="carrusel-btn next">&#10095;</button>
+            </div>
+            <h2 class="producto-precio">$6800</h2>
+            <p class="producto-descripcion">Mortero.</p>
+            <button class="agregar-carrito-btn">Agregar al carrito</button>
+        </div>
+        
+        <!-- PRODUCTO 3: Plato de Guayubira 20 x 30 -->
+        <div class="producto-card" data-id="3" data-nombre="Plato de Guayubira 20 x 30" data-precio="3500">
+            <div class="carrusel-container">
+                <div class="carrusel-imagenes">
+                    <img src="Plato de Guayubira 20 x 30 (0).jpg" alt="Plato de Guayubira 20 x 30" class="carrusel-img">
+                    <img src="Plato de Guayubira 20 x 30 (6).jpg" alt="Plato de Guayubira 20 x 30" class="carrusel-img">
+                    <img src="LOGO.jpg" alt="LOGO.jpg.jpg" class="carrusel-img">
+                </div>
+                <button class="carrusel-btn prev">&#10094;</button>
+                <button class="carrusel-btn next">&#10095;</button>
+            </div>
+            <h2 class="producto-precio">$3500</h2>
+            <p class="producto-descripcion">Plato de Guayubira 20 x 30.</p>
+            <button class="agregar-carrito-btn">Agregar al carrito</button>
+        </div>
+
+        <!-- PRODUCTO 4: Tablas de Guayubira 60X30 -->
+        <div class="producto-card" data-id="4" data-nombre="Tablas de Guayubira 60X30" data-precio="3500">
+            <div class="carrusel-container">
+                <div class="carrusel-imagenes">
+                    <img src="Tablas de Guayubira 60X30 (1).jpg" alt="Tablas de Guayubira 60X30 " class="carrusel-img">
+                    <img src="Tablas de Guayubira 60X30 (5).jpg" alt="Tablas de Guayubira 60X30 " class="carrusel-img">
+                    <img src="LOGO.jpg" alt="LOGO.jpg" class="carrusel-img">
+                </div>
+                <button class="carrusel-btn prev">&#10094;</button>
+                <button class="carrusel-btn next">&#10095;</button>
+            </div>
+            <h2 class="producto-precio">$3500</h2>
+            <p class="producto-descripcion">Tablas grandes de Guayubira 60X30 .</p>
+            <button class="agregar-carrito-btn">Agregar al carrito</button>
+        </div>
+
+        <!-- PRODUCTO 5: Machete el Cabure -->
+        <div class="producto-card" data-id="5" data-nombre="Machete el Cabure" data-precio="30500">
+            <div class="carrusel-container">
+                <div class="carrusel-imagenes">
+                    <img src="Machete el Cabure (5).jpg" alt="Machete el Cabure" class="carrusel-img">
+                    <img src="LOGO.jpg" alt="LOGO.jpg" class="carrusel-img">
+                </div>
+                <button class="carrusel-btn prev">&#10094;</button>
+                <button class="carrusel-btn next">&#10095;</button>
+            </div>
+            <h2 class="producto-precio">$30500</h2>
+            <p class="producto-descripcion">Machete de acero inoxidable, el Cabure, mango de madera guayubira, vaina de cuero.</p>
+            <button class="agregar-carrito-btn">Agregar al carrito</button>
+        </div>
+
+        <!-- PRODUCTO 6: Valija platos de algarrobo 20 X 30 -->
+        <div class="producto-card" data-id="6" data-nombre="Valija platos de algarrobo 20 X 30" data-precio="0">
+            <div class="carrusel-container">
+                <div class="carrusel-imagenes">
+                   <img src="Valija con 6 platos de algarrobo 20 X 30 (6).jpg" alt="platos de algarrobo 20 X 30" class="carrusel-img">
+                   <img src="LOGO.jpg" alt="LOGO.jpg" class="carrusel-img">
+                </div>
+                <button class="carrusel-btn prev">&#10094;</button>
+                <button class="carrusel-btn next">&#10095;</button>
+            </div>
+            <h2 class="producto-precio">$0 (Consultar)</h2>
+            <p class="producto-descripcion">Valija con 6 platos de algarrobo para llevarlos a donde quieras. Platos de 20 x 30 cm.</p>
+            <button class="agregar-carrito-btn">Agregar al carrito</button>
+        </div>
+
+        <!-- PRODUCTO 7: Valija de pino + 5 platos -->
+        <div class="producto-card" data-id="7" data-nombre="Valija de pino + 5 platos" data-precio="0">
+            <div class="carrusel-container">
+                <div class="carrusel-imagenes">
+                    <img src="Valija de pino + 5 platos comunes (0).jpg" alt="Valija de pino + 5 platos" class="carrusel-img">
+                    <img src="LOGO.jpg" alt="LOGO.jpg" class="carrusel-img">
+                </div>
+                <button class="carrusel-btn prev">&#10094;</button>
+                <button class="carrusel-btn next">&#10095;</button>
+            </div>
+            <h2 class="producto-precio">$0 (Consultar)</h2>
+            <p class="producto-descripcion">Valija de pino + 5 platos comunes o 6 con division para guarnicion. Todos los platos miden 20 x 30 cm</p>
+            <button class="agregar-carrito-btn">Agregar al carrito</button>
+        </div>
+
+        <!-- PRODUCTO 8: Juego 3 Inoxidable -->
+        <div class="producto-card" data-id="8" data-nombre="Juego 3 Inoxidable" data-precio="34900">
+            <div class="carrusel-container">
+                <div class="carrusel-imagenes">
+                    <img src="Juego 3 Inoxidable (4).jpg" alt="Juego 3 Inoxidable" class="carrusel-img">
+                    <img src="LOGO.jpg" alt="LOGO.jpg" class="carrusel-img">
+                </div>
+                <button class="carrusel-btn prev">&#10094;</button>
+                <button class="carrusel-btn next">&#10095;</button>
+            </div>
+            <h2 class="producto-precio">$34900</h2>
+            <p class="producto-descripcion">Juego asado x 3 cubiertos de acero inoxidable, 1 cuchillo de 16 cm de hoja, tenedor y chaira. Mangos en madera de guayubira. Todo en su vaina de cuero para guardarlo y llevarlo donde quieras..</p>
+            <button class="agregar-carrito-btn">Agregar al carrito</button>
+        </div>
+
+        <!-- PRODUCTO 9: Juego Picnic -->
+        <div class="producto-card" data-id="9" data-nombre="Juego Picnic" data-precio="20000">
+            <div class="carrusel-container">
+                <div class="carrusel-imagenes">
+                    <img src="Juego Picnic (0).jpg" alt="Juego Picnic" class="carrusel-img">
+                    <img src="LOGO.jpg" alt="LOGO.jpg" class="carrusel-img">
+                </div>
+                <button class="carrusel-btn prev">&#10094;</button>
+                <button class="carrusel-btn next">&#10095;</button>
+            </div>
+            <h2 class="producto-precio">$20000</h2>
+            <p class="producto-descripcion">Juego de cuchillo 15cm de hoja y tenedor de 2 pinches.</p>
+            <button class="agregar-carrito-btn">Agregar al carrito</button>
+        </div>
+
+        <!-- PRODUCTO 10: ACERO INOXIDABLE HOJA 15CM -->
+        <div class="producto-card" data-id="10" data-nombre="ACERO INOXIDABLE HOJA 15CM" data-precio="0">
+            <div class="carrusel-container">
+                <div class="carrusel-imagenes">
+                    <img src="Juego Picnic + vaina (1).jpg" alt="Juego Picnic + vaina" class="carrusel-img">
+                    <img src="LOGO.jpg" alt="LOGO.jpg" class="carrusel-img">
+                </div>
+                <button class="carrusel-btn prev">&#10094;</button>
+                <button class="carrusel-btn next">&#10095;</button>
+            </div>
+            <h2 class="producto-precio">$0 (Consultar)</h2>
+            <p class="producto-descripcion">Cuchillo 15cm de hoja y tenedor 2 dientes haciendo juego + vaina de cuero.</p>
+            <button class="agregar-carrito-btn">Agregar al carrito</button>
+        </div>
+
+        <!-- PRODUCTO 11: personalizado -->
+        <div class="producto-card" data-id="11" data-nombre="personalizado" data-precio="10000">
+            <div class="carrusel-container">
+                <div class="carrusel-imagenes">
+                    <img src="personalizado (1).jpg" alt="personalizado" class="carrusel-img">
+                    <img src="LOGO.jpg" alt="LOGO.jpg" class="carrusel-img">
+                </div>
+                <button class="carrusel-btn prev">&#10094;</button>
+                <button class="carrusel-btn next">&#10095;</button>
+            </div>
+            <h2 class="producto-precio">$10000 (Grabado)</h2>
+            <p class="producto-descripcion">Personaliza tus tablas y vainas con nombres, imagenes, etc.</p>
+            <button class="agregar-carrito-btn">Agregar al carrito</button>
+        </div>
+
+        <!-- PRODUCTO 12: Juego de Cazuelas -->
+        <div class="producto-card" data-id="12" data-nombre="Juego de Cazuelas" data-precio="32200">
+            <div class="carrusel-container">
+                <div class="carrusel-imagenes">
+                    <img src="Juego de Cazuelas (1).jpg" alt="Juego de Cazuelas" class="carrusel-img">
+                    <img src="LOGO.jpg" alt="LOGO.jpg" class="carrusel-img">
+                </div>
+                <button class="carrusel-btn prev">&#10094;</button>
+                <button class="carrusel-btn next">&#10095;</button>
+            </div>
+            <h2 class="producto-precio">$32200</h2>
+            <p class="producto-descripcion">Juego de cazuelas.</p>
+            <button class="agregar-carrito-btn">Agregar al carrito</button>
+        </div>
+        
+    </main>
+
+    <aside id="cart" class="cart">
+        <div class="cart-header">
+            <h2>Tu Carrito</h2>
+            <button class="close-cart-btn" onclick="toggleCart()">×</button>
+        </div>
+        <div id="cart-items">
+            <p>El carrito está vacío.</p>
+        </div>
+        <div class="cart-total">
+            Total: <span id="total-price">$0</span>
+        </div>
+        <button id="checkout-btn" class="checkout-btn" style="display: none;">
+            Comprar por WhatsApp 📱
+        </button>
+    </aside>
+    
+    <footer class="footer">
+        © 2024 CORTALA COMO QUIERAS | Todos los derechos reservados. |
+        <a href="https://wa.me/5491130189153" target="_blank">Contacto WhatsApp</a> |
+        <a href="#top">Volver Arriba</a>
+    </footer>
+
+    <script src="script.js"></script> 
+</body>
+</html>

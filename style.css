@@ -1,13 +1,13 @@
+/* --- Estilos Generales --- */
 body {
-    font-family: sans-serif;
+    font-family: 'Arial', sans-serif;
     margin: 0;
     background-color: #e9e9e9; 
+    color: #333;
 }
+
+/* --- Encabezado y Logo --- */
 .header {
-    background-image: url(''); 
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
     background-color: #fff; 
     padding: 20px;
     text-align: center;
@@ -23,8 +23,15 @@ body {
 }
 
 .logo {
-    max-width: 200px; 
-    height: auto;
+    max-width: 120px;
+    height: 120px;
+    border-radius: 50%; /* Logo circular */
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.logo:hover {
+    transform: scale(1.05);
 }
 
 .titulo {
@@ -35,6 +42,7 @@ body {
     margin: 0;
 }
 
+/* --- Icono de Carrito --- */
 .cart-icon {
     font-size: 2em;
     cursor: pointer;
@@ -56,6 +64,7 @@ body {
     font-size: 0.7em;
 }
 
+/* --- Contenedor de Productos --- */
 .productos-container {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -83,13 +92,6 @@ body {
     transform: translateY(-5px);
 }
 
-.producto-img {
-    width: 100%;
-    height: auto;
-    border-radius: 4px;
-    margin-bottom: 10px;
-}
-
 .producto-precio {
     color: #008000;
     font-size: 1.5em;
@@ -101,8 +103,10 @@ body {
     font-size: 0.9em;
     line-height: 1.4;
     flex-grow: 1;
+    min-height: 40px; /* Asegura un mínimo de espacio */
 }
 
+/* --- Botón Agregar al Carrito --- */
 .agregar-carrito-btn {
     background-color: #007bff;
     color: white;
@@ -122,6 +126,7 @@ body {
     background-color: #0056b3;
 }
 
+/* --- Carrito Lateral (Aside) --- */
 .cart {
     position: fixed;
     top: 0;
@@ -135,6 +140,7 @@ body {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    z-index: 100; 
 }
 
 .cart.open {
@@ -176,10 +182,6 @@ body {
     transition: background-color 0.3s;
 }
 
-.quitar-btn:hover {
-    background-color: #c82333;
-}
-
 #cart-items {
     flex-grow: 1;
     overflow-y: auto;
@@ -204,34 +206,29 @@ body {
     margin-top: 20px;
 }
 
-.checkout-btn:hover {
-    background-color: #218838;
-}
-
-
-/* --- Estilos del Carrusel (NUEVOS) --- */
+/* --- Estilos del Carrusel (CRUCIALES) --- */
 .carrusel-container {
     position: relative;
     width: 100%;
-    max-width: 300px; /* Asegura un tamaño consistente */
-    overflow: hidden;
+    max-width: 300px; 
+    overflow: hidden; /* Oculta imágenes que no se ven */
     border-radius: 4px;
     margin-bottom: 10px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Añade un poco de profundidad */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .carrusel-imagenes {
-    display: flex;
-    transition: transform 0.5s ease-in-out;
+    display: flex; /* Alinea las imágenes en una fila */
+    transition: transform 0.5s ease-in-out; /* Habilita la animación */
     width: 100%;
-    height: 250px; /* Tamaño fijo para la altura del carrusel */
+    height: 250px; 
 }
 
 .carrusel-img {
-    width: 100%;
+    width: 100%; /* La imagen visible ocupa el 100% */
     height: 100%;
-    object-fit: cover; /* Asegura que la imagen cubra todo el espacio sin distorsionarse */
-    flex-shrink: 0;
+    object-fit: scale-down; 
+    flex-shrink: 0; /* Evita que las imágenes se compriman */
     display: block;
 }
 
@@ -252,14 +249,30 @@ body {
     transition: opacity 0.3s;
 }
 
-.carrusel-btn:hover {
-    opacity: 1;
-}
-
 .carrusel-btn.prev {
     left: 10px;
 }
 
 .carrusel-btn.next {
     right: 10px;
+}
+
+/* --- Pie de Página --- */
+.footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px 10px;
+    font-size: 14px;
+    margin-top: 30px;
+}
+
+.footer a {
+    color: #ffcc00;
+    text-decoration: none;
+    margin: 0 5px;
+}
+
+.footer a:hover {
+    text-decoration: underline;
 }
